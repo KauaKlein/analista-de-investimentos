@@ -1,0 +1,13 @@
+{
+  "name": "backend",
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@google/genai": "^1.25.0",
+    "buffer": "^6.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
