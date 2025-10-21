@@ -1,9 +1,6 @@
-// frontend/src/App.tsx
-import React from 'react';
-import RIForm from './components/RIForm'; // <--- O CAMINHO DEVE ESTAR CORRETO
+import RIForm from './components/RIForm'; 
 
 function App() {
-  // Verifique se o RIForm está sendo retornado
   return (
     <div className="App">
       <RIForm /> 

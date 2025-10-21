@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# 📊 Analista de Investimentos IA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de análise inteligente de Relatórios de Investidores (RI) utilizando IA generativa para fornecer insights financeiros personalizados.
 
-Currently, two official plugins are available:
+![Node.js](https://img.shields.io/badge/Node.js-v22.12.0-green)
+![React](https://img.shields.io/badge/React-18.3.1-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6.2-blue)
+![Gemini](https://img.shields.io/badge/Google-Gemini_AI-red)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Funcionalidades
 
-## React Compiler
+- ✅ **Análise Automatizada de RI**: Upload de PDFs de relatórios de investidores
+- 🤖 **IA Generativa**: Processamento via Google Gemini 2.5 Flash
+- 📈 **Indicadores Financeiros**: Análise de EBITDA, ROE, P/VP, Margem Líquida, Dívida/Patrimônio
+- 💡 **Níveis de Experiência**: Explicações adaptadas para iniciantes e avançados
+- 🔍 **Refinamento de Análise**: Sistema de perguntas adicionais para aprofundar insights
+- 📥 **Exportação PDF**: Download de relatórios formatados profissionalmente
+- 🎨 **Interface Moderna**: Design dark com gradientes vermelho escuro/preto/cinza
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologias
 
-## Expanding the ESLint configuration
+### Backend
+- **Node.js** - Runtime JavaScript
+- **Express** - Framework web
+- **Multer** - Upload de arquivos
+- **Google Generative AI** - Gemini 2.5 Flash
+- **PDF-Parse** - Extração de texto de PDFs
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Frontend
+- **React** - Biblioteca UI
+- **TypeScript** - Tipagem estática
+- **Vite** - Build tool
+- **Axios** - Cliente HTTP
+- **jsPDF** - Geração de PDFs
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 Instalação
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Pré-requisitos
+- Node.js 22.x ou superior
+- NPM ou Yarn
+- Chave de API do Google Gemini
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Backend
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+```bash
+cd backend
+npm install
