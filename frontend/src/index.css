@@ -1,29 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
-  font-family: 'Montserrat', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --primary-color: #d10000; /* Brighter Red for accent/action */
+  --secondary-color: #8b0000; /* Darker Red for borders/secondary focus */
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #202020;
+  --text-primary: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --border-color: #333333;
+  --success-color: #059669; /* Green for success */
+  --danger-color: #dc143c; /* Darker Red for danger/errors */
+
+  font-family: 'Montserrat', 'Poppins', sans-serif;
   line-height: 1.6;
   font-weight: 400;
-
-  --primary-color: #8b0000;
-  --secondary-color: #c41e3a;
-  --success-color: #059669;
-  --warning-color: #f59e0b;
-  --danger-color: #dc143c;
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --bg-card: #242424;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --border-color: #404040;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8);
-
   color-scheme: dark;
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
-  min-height: 100vh;
 }
 
 * {
@@ -33,67 +25,77 @@
 }
 
 body {
-  margin: 0;
+  background-color: var(--bg-primary);
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #0a0a0a 100%);
-  background-attachment: fixed;
-  padding: 20px;
   color: var(--text-primary);
 }
 
-#root {
-  max-width: 1200px;
-  margin: 0 auto;
+/* --- Nova classe para centralizar o formulário --- */
+.main-app-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-weight: 700;
-  line-height: 1.2;
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: -0.5px;
+.form-card-wrapper {
+    /* Centraliza o formulário na vertical e horizontal */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Somente centraliza na vertical se o conteúdo for curto */
+    min-height: calc(100vh - 80px); 
+    padding: 0 10px;
 }
 
-button {
-  border-radius: 8px;
-  border: none;
-  padding: 12px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: 'Montserrat', sans-serif;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-md);
-  letter-spacing: 0.5px;
+.main-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+.initial-form-card {
+    width: 100%;
+    max-width: 450px; /* Largura máxima para o formulário centralizado */
+    display: grid;
+    /* Aumento o espaçamento geral para 20px */
+    gap: 20px; 
+    padding: 30px;
+    border-radius: 12px;
+    background-color: var(--bg-card); 
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-button:active:not(:disabled) {
-  transform: translateY(0);
+/* --- Download Bar Topo --- */
+.top-download-bar {
+    text-align: right;
+    margin-bottom: 20px;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.top-download-bar .download-button {
+    width: fit-content;
+    padding: 10px 20px;
+    font-size: 0.95rem;
 }
+
+
+/* --- Elementos de Formulário --- */
 
 input[type="text"],
-input[type="file"],
 select,
 textarea {
   width: 100%;
-  padding: 12px 16px;
-  border: 2px solid var(--border-color);
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
   font-family: 'Poppins', sans-serif;
-  transition: all 0.3s ease;
   background: var(--bg-secondary);
   color: var(--text-primary);
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input[type="text"]:focus,
@@ -101,63 +103,194 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
-  background: var(--bg-card);
+  box-shadow: 0 0 0 1px var(--primary-color);
+  background: var(--bg-secondary);
+}
+
+/* SELECT - Garante que a seta e o padding estejam OK */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23a0a0a0' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 6.757 7.586 5.343 9z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1em center;
+  background-size: 0.8em;
+  padding-right: 2.5em;
+}
+
+/* --- Input de Arquivo (Multi-arquivo) --- */
+.file-input-group {
+    display: grid;
+    gap: 5px;
+    /* Usando grid-row para garantir que o gap de 20px do pai não afete os elementos internos do grupo */
+    margin-top: -5px; /* Ajuste fino */
+}
+
+.file-label {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-bottom: 5px; /* Mais espaço entre o label e o input file */
 }
 
 input[type="file"] {
-  padding: 10px;
-  cursor: pointer;
-  background: var(--bg-card);
-  border: 2px dashed var(--border-color);
+  padding: 0;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  overflow: hidden;
+  border-radius: 6px;
 }
 
 input[type="file"]::file-selector-button {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: var(--secondary-color);
   color: white;
   border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 12px 16px;
+  border-radius: 6px 0 0 6px;
   cursor: pointer;
   margin-right: 12px;
   font-weight: 600;
   font-family: 'Montserrat', sans-serif;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease;
+  height: 100%;
+  line-height: 1;
 }
 
-input[type="file"]::file-selector-button:hover {
-  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-  transform: scale(1.05);
+.file-count-text {
+    font-size: 0.8em;
+    color: var(--success-color);
+    padding-left: 5px;
+    margin-top: 5px; /* Espaço após o input */
 }
 
-select {
-  cursor: pointer;
+.submit-button {
+    margin-top: 10px; /* Ajuste do botão de envio */
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    font-weight: 700;
 }
 
-textarea {
-  resize: vertical;
-  min-height: 100px;
-}
 
-::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.7;
-}
+/* --- Button Styles --- */
 
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+button {
   border-radius: 6px;
-  border: 2px solid var(--bg-primary);
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  letter-spacing: 0;
+  border: 1px solid transparent;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--secondary-color), var(--primary-color));
+.primary-button {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+.primary-button:hover:not(:disabled) {
+  background-color: #ff3333;
+}
+
+.secondary-button {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--secondary-color);
+}
+.secondary-button:hover:not(:disabled) {
+  background-color: #333333;
+  border-color: var(--primary-color);
+}
+
+.download-button {
+  background-color: var(--danger-color);
+  color: white;
+  border-color: var(--danger-color);
+}
+.download-button:hover:not(:disabled) {
+  background-color: #b00020;
+}
+
+/* --- Relatório Display Styles (Após Análise) --- */
+.relatorio-container {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.relatorio-title {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.card, .highlights-section {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.card h3, .highlights-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.relatorio-container ul {
+  list-style-type: none; 
+  padding-left: 0;
+}
+
+.relatorio-container ul li {
+  margin-bottom: 8px;
+  color: var(--text-primary); 
+}
+
+/* Pros section - Green Border/Text */
+.pros-section {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--success-color); 
+}
+
+.pros-section h3 {
+  color: var(--success-color); 
+  margin-bottom: 10px;
+  padding-bottom: 5px; /* Espaço abaixo do título */
+  border-bottom: 1px solid rgba(5, 150, 105, 0.3); /* Linha sutil */
+  display: flex;
+  align-items: center;
+}
+
+/* Contras section - Red Border/Text */
+.contras-section {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--danger-color); 
+}
+
+.contras-section h3 {
+  color: var(--danger-color); 
+  margin-bottom: 10px;
+  padding-bottom: 5px; /* Espaço abaixo do título */
+  border-bottom: 1px solid rgba(220, 20, 60, 0.3); /* Linha sutil */
+  display: flex;
+  align-items: center;
+}
+
+/* Remove qualquer conteúdo gerado por ::before/::after nos títulos */
+.pros-section h3::before, .contras-section h3::before {
+    content: none;
 }

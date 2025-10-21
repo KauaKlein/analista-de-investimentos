@@ -29,7 +29,7 @@ interface AnaliseRI {
 
 const RIForm: React.FC = () => {
   const [ticker, setTicker] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [experiencia, setExperiencia] = useState("Iniciante");
   const [foco, setFoco] = useState("Rentabilidade");
   const [resumo, setResumo] = useState<AnaliseRI | null>(null);
@@ -46,14 +46,18 @@ const RIForm: React.FC = () => {
     setResumo(null);
     setMostrarRefinamento(false);
 
-    if (!file || !ticker) {
-      setError("Por favor, preencha o Ticker e anexe o PDF.");
+    if (files.length === 0 || !ticker) {
+      setError("Por favor, preencha o Ticker e anexe pelo menos um PDF.");
       setLoading(false);
       return;
     }
 
     const formData = new FormData();
-    formData.append("ri_pdf", file);
+
+    files.forEach((file) => {
+      formData.append("ri_pdf", file);
+    });
+    
     formData.append("ticker", ticker);
     formData.append("experiencia", experiencia);
     formData.append("foco", foco);
@@ -91,7 +95,10 @@ const RIForm: React.FC = () => {
     setError("");
 
     const formData = new FormData();
-    formData.append("ri_pdf", file!);
+    files.forEach((file) => {
+        formData.append("ri_pdf", file); 
+    });
+    
     formData.append("ticker", ticker);
     formData.append("experiencia", experiencia);
     formData.append("foco", foco);
@@ -115,6 +122,14 @@ const RIForm: React.FC = () => {
       setError("Falha ao refinar a análise.");
     } finally {
       setRefinando(false);
+    }
+  };
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setFiles(Array.from(e.target.files));
+    } else {
+      setFiles([]);
     }
   };
 
@@ -166,17 +181,6 @@ const RIForm: React.FC = () => {
       });
 
       yPosition += 2;
-    };
-
-    const addSectionIcon = (
-      icon: string,
-      x: number,
-      y: number,
-      size: number = 5
-    ) => {
-      doc.setFontSize(size);
-      doc.setFont("helvetica", "bold");
-      doc.text(icon, x, y);
     };
 
     const processObject = (obj: any, level: number = 0) => {
@@ -434,127 +438,123 @@ const RIForm: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "800px", margin: "0 auto" }}>
-      <h1>Analista de Investimento</h1>
-      <form
-        onSubmit={handleSubmit}
-        style={{ display: "grid", gap: "10px", marginBottom: "20px" }}
-      >
-        <input
-          type="text"
-          placeholder="Ticker (ex: BBAS3)"
-          value={ticker}
-          onChange={(e) => setTicker(e.target.value)}
-          required
-        />
+    <div className="main-app-container">
+      {mostrarRefinamento && resumo && (
+        <div className="top-download-bar">
+          <button
+            onClick={handleDownloadPDF}
+            className="download-button"
+          >
+            📥 Download PDF
+          </button>
+        </div>
+      )}
 
-        <select
-          value={experiencia}
-          onChange={(e) => setExperiencia(e.target.value)}
+      {/* Formulário centralizado (card inicial) */}
+      <div className="form-card-wrapper">
+        <h1 className="main-title">Analista de Investimento</h1>
+        <form
+          onSubmit={handleSubmit}
+          className="initial-form-card"
         >
-          <option value="Iniciante">Nível Iniciante</option>
-          <option value="Avançado">Nível Avançado</option>
-        </select>
+          {/* Ticker */}
+          <input
+            type="text"
+            placeholder="Ticker (ex: BBAS3)"
+            value={ticker}
+            onChange={(e) => setTicker(e.target.value)}
+            required
+          />
 
-        <input
-          type="file"
-          accept="application/pdf"
-          onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)}
-          disabled={loading || refinando}
-          style={{
-            cursor: loading || refinando ? "not-allowed" : "pointer",
-            opacity: loading || refinando ? 0.6 : 1,
-          }}
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? "👾 Analisando documento" : "Analise pela IA🐉"}
-        </button>
-      </form>
+          {/* Nível de Experiência */}
+          <select
+            value={experiencia}
+            onChange={(e) => setExperiencia(e.target.value)}
+          >
+            <option value="Iniciante">Nível Iniciante</option>
+            <option value="Avançado">Nível Avançado</option>
+          </select>
+          
+          {/* Foco de Análise (Novo campo para refinar a IA) */}
+          <select
+            value={foco}
+            onChange={(e) => setFoco(e.target.value)}
+          >
+            <option value="Rentabilidade">Foco: Rentabilidade e Crescimento</option>
+            <option value="Risco">Foco: Risco e Endividamento</option>
+            <option value="Dividendos">Foco: Dividendos e Proventos</option>
+          </select>
+          <div className="file-input-group">
+            <label htmlFor="pdf-upload" className="file-label">Anexar Relatórios/Documentos em PDF (Múltiplos)</label>
+            <input
+              id="pdf-upload"
+              type="file"
+              accept="application/pdf"
+              multiple
+              onChange={handleFileChange}
+              disabled={loading || refinando}
+            />
+            {files.length > 0 && (
+                <p className="file-count-text">
+                    {files.length} arquivo(s) selecionado(s).
+                </p>
+            )}
+          </div>
 
-      {error && <p style={{ color: "#dc3545", fontWeight: "bold" }}>{error}</p>}
+          <button type="submit" className="primary-button submit-button" disabled={loading}>
+            {loading ? "👾 Analisando documento..." : "Analise pela IA 🐉"}
+          </button>
+        </form>
+      </div>
 
+      {error && <p style={{ color: "var(--danger-color)", fontWeight: "bold", textAlign: "center", marginTop: "20px" }}>{error}</p>}
+
+      {/* Exibição do Relatório (Aparece após a análise) */}
       {resumo && <RelatorioDisplay resumo={resumo} ticker={ticker} />}
 
-      {/* Seção de Refinamento e Download */}
+      {/* Seção de Refinamento */}
       {mostrarRefinamento && resumo && (
         <div
           style={{
             marginTop: "30px",
             padding: "20px",
-            backgroundColor: "#2d2d2d",
-            borderRadius: "10px",
-            border: "2px solid rgb(67, 18, 23)",
+            backgroundColor: "var(--bg-secondary)",
+            borderRadius: "8px",
+            border: "1px solid var(--border-color)",
           }}
         >
-          <h3 style={{ color: "#ffffff", marginBottom: "15px" }}>
-            ✅ Análise Concluída!
+          <h3 style={{ color: "var(--text-primary)", marginBottom: "15px", display: "flex", alignItems: "center" }}>
+            <span style={{ color: "var(--success-color)", marginRight: "10px" }}>✅</span> Análise Concluída!
           </h3>
 
           <div style={{ marginBottom: "20px" }}>
             <label
+              htmlFor="perguntas-adicionais"
               style={{
-                color: "#ffffff",
+                color: "var(--text-primary)",
                 marginBottom: "8px",
                 fontWeight: "bold",
+                display: "block",
               }}
             >
               💬 Deseja refinar a análise? Adicione mais perguntas:
             </label>
             <textarea
+              id="perguntas-adicionais"
               value={perguntasAdicionais}
               onChange={(e) => setPerguntasAdicionais(e.target.value)}
               placeholder="Ex: Gostaria de saber mais sobre a perspectiva de dividendos..."
-              style={{
-                width: "100%",
-                minHeight: "80px",
-                padding: "10px",
-                borderRadius: "5px",
-                border: "1px solid #ccc",
-                fontSize: "14px",
-                fontFamily: "inherit",
-              }}
             />
             <button
               onClick={handleRefinarAnalise}
               disabled={refinando}
+              className="secondary-button"
               style={{
                 marginTop: "10px",
-                padding: "10px 20px",
-                backgroundColor: "rgb(66, 64, 64)",
-                color: "white",
-                border: "2px solid rgb(95, 23, 30)",
-                borderRadius: "5px",
-                cursor: refinando ? "not-allowed" : "pointer",
-                fontSize: "14px",
+                width: "fit-content", 
               }}
             >
               {refinando ? "🔄 Refinando..." : "🔍 Refinar Análise"}
-            </button>
-          </div>
-
-          <div style={{ borderTop: "1px solid #dee2e6", paddingTop: "15px" }}>
-            <button
-              onClick={handleDownloadPDF}
-              style={{
-                width: "100%",
-                padding: "15px",
-                backgroundColor: "rgb(221, 10, 10)",
-                color: "white",
-                border: "2px solid rgb(95, 23, 30)",
-                borderRadius: "8px",
-                fontSize: "16px",
-                fontWeight: "bold",
-                cursor: "pointer",
-                transition: "background-color 0.3s",
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor = "#c82333")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.backgroundColor = "#dc3545")
-              }
-            >
-              📥 Download PDF
             </button>
           </div>
         </div>
@@ -598,13 +598,14 @@ const RelatorioDisplay: React.FC<{ resumo: AnaliseRI; ticker: string }> = ({
         <p>{resumo.conclusao_rentabilidade}</p>
       </section>
     )}
-    {resumo.contras_e_riscos &&
-      resumo.contras_e_riscos.length > 0 && (
-        <section className="risks-section">
-          <h3>⚠️ Contras e Riscos</h3>
+
+    {resumo.pros_investir &&
+      resumo.pros_investir.length > 0 && (
+        <section className="pros-section">
+          <h3>✅ Prós do Investimento</h3>
           <ul>
-            {resumo.contras_e_riscos.map((contra, index) => (
-              <li key={index}>{contra}</li>
+            {resumo.pros_investir.map((pro, index) => (
+              <li key={index}>{pro}</li>
             ))}
           </ul>
         </section>
@@ -612,7 +613,7 @@ const RelatorioDisplay: React.FC<{ resumo: AnaliseRI; ticker: string }> = ({
 
     {resumo.contras_e_riscos &&
       resumo.contras_e_riscos.length > 0 && (
-        <section className="risks-section">
+        <section className="contras-section">
           <h3>⚠️ Contras e Riscos</h3>
           <ul>
             {resumo.contras_e_riscos.map((contra, index) => (
